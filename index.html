@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>0–3岁婴幼儿发展追踪 · 专业离线版（v2 月龄细化指标）</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="print.css" media="print"/>
+</head>
+<body>
+  <div id="app" class="wrap">
+    <header class="header">
+      <div>
+        <h1>0–3岁婴幼儿发展追踪（专业离线版 · v2）</h1>
+        <p class="sub">多幼儿档案 · 分月龄标准 · 自动保存 · 一键导出 PNG / PDF · <b>各月龄专属指标</b></p>
+      </div>
+      <div class="controls">
+        <div id="userBox" class="userbox"></div>
+      </div>
+    </header>
+
+    <section class="card row between">
+      <div class="row gap">
+        <label>选择幼儿：</label>
+        <select id="selChild"></select>
+        <button id="btnAddChild" class="btn">新建幼儿</button>
+        <button id="btnDelChild" class="btn danger">删除当前</button>
+      </div>
+      <div class="row gap">
+        <label class="checkbox">
+          <input id="dynStd" type="checkbox" checked/>
+          <span>标准线：<b id="stdLabel">分月龄标准</b></span>
+        </label>
+        <button id="btnStandards" class="btn">管理分月龄标准</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>综合纵向曲线（全维平均）</h2>
+      <canvas id="chartOverall" width="1000" height="320"></canvas>
+    </section>
+
+    <section class="card">
+      <div class="row between">
+        <div class="row gap">
+          <div id="tabs" class="tabbar"></div>
+        </div>
+        <div class="row gap">
+          <label>选择月龄：</label>
+          <select id="selMonth"></select>
+        </div>
+      </div>
+      <div class="hint">为 <b id="txtAbility"></b> - <b id="txtMonth"></b> 输入各月龄专属指标分值（1–10）</div>
+    </section>
+
+    <section class="card">
+      <h2 id="titleIndicators">指标发展曲线</h2>
+      <canvas id="chartIndicators" width="1000" height="380"></canvas>
+    </section>
+
+    <section class="card">
+      <h2 id="titleTimeline">纵向均值曲线（6–36月龄）</h2>
+      <canvas id="chartTimeline" width="1000" height="320"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>数据输入</h2>
+      <div id="gridInputs" class="grid"></div>
+    </section>
+
+    <section class="card">
+      <h2>家庭环境评估（快速清单）</h2>
+      <div id="envList" class="env-grid"></div>
+      <div class="row gap" style="margin-top:8px;">
+        <button id="btnEnvReset" class="btn">清空环境评分</button>
+      </div>
+    </section>
+
+    <section class="card row gap">
+      <button id="btnExportPNG" class="btn">导出 PNG（长图）</button>
+      <button id="btnPrint" class="btn">导出 PDF（打印）</button>
+      <button id="btnExportJSON" class="btn">导出 JSON</button>
+      <label class="btn file-btn">导入 JSON<input id="fileImport" type="file" accept="application/json" hidden/></label>
+    </section>
+
+    <footer class="footer">© 专业离线版 v2 · 数据仅保存在本机浏览器（按用户与幼儿分别存储） · 指标已按月龄细化</footer>
+  </div>
+
+  <!-- 登录对话框 -->
+  <div id="authModal" class="modal hidden">
+    <div class="dialog">
+      <h3>本地账户（离线）</h3>
+      <p class="hint">用于区分不同使用者。仅保存在本机，不联网。</p>
+      <div class="form">
+        <label>用户名 <input id="authUser" placeholder="例如：张老师"/></label>
+        <label>设置/输入 PIN（4位数字） <input id="authPin" type="password" maxlength="4" inputmode="numeric"/></label>
+      </div>
+      <div class="row gap right">
+        <button id="btnAuthCancel" class="btn">取消</button>
+        <button id="btnAuthOK" class="btn primary">进入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分月龄标准管理 -->
+  <div id="stdModal" class="modal hidden">
+    <div class="dialog">
+      <h3>分月龄标准（每个能力可自定义）</h3>
+      <p class="hint">默认建议：6→6，12→6.5，18→7，24→8，30→8.5，36→9。可按需修改。</p>
+      <div id="stdTable"></div>
+      <div class="row gap right">
+        <button id="btnStdCancel" class="btn">取消</button>
+        <button id="btnStdSave" class="btn primary">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
